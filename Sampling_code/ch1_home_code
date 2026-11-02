@@ -1,0 +1,68 @@
+##### Install the R packages needed for the chapter
+required_packages <- c("survey", "sampling", "SDAResources")
+missing_packages <- required_packages[!(required_packages %in% installed.packages()[, "Package"])]
+if (length(missing_packages) > 0) {
+  install.packages(missing_packages, repos = "https://cloud.r-project.org")
+}
+
+lapply(required_packages, library, character.only = TRUE)
+
+##### Example 2, select the sample
+
+# Select a different sample of size 300 from agpop
+data(agpop)  # Load the data set agpop
+N <- nrow(agpop)
+N  # 3078 observations
+
+# Select an SRS of size n = 300 from agpop
+n <- 300
+set.seed(062)
+index <- srswor(n, N)
+# each unit k is associated with index 1 or 0, with 1 indicating selection
+index[1:10]
+
+# agsrs2 is an SRS with size 300 selected from agpop
+# extract the sampled units from the data frame containing the population
+agsrs2 <- getdata(agpop, index)
+agsrs2 <- agpop[(1:N)[index == 1], ]  # alternative way to extract the sampled units
+head(agsrs2)
+
+########## Computing Statistics from a Simple Random Sample ##########
+
+#####
+# Load the SRS used in the textbook (comes with SDAResources)
+data(agsrs)
+# If the line above errors, use the sample you drew yourself instead:
+# agsrs <- agsrs2
+
+# Draw a histogram
+hist(agsrs$acres92,
+     breaks = 20,
+     col = "gray",
+     xlab = "Acres devoted to farms, 1992",
+     main = "Histogram: Number of acres devoted to farms, 1992")
+
+# Base R functions such as t.test will calculate statistics for an SRS,
+# but without the fpc.
+t.test(agsrs$acres92)
+
+# Calculate the statistics by direct formula
+n <- length(agsrs$acres92)
+ybar <- mean(agsrs$acres92)
+ybar
+hatvybar <- (1 - n / N) * var(agsrs$acres92) / n
+seybar <- sqrt(hatvybar)
+seybar
+
+# Calculate confidence interval by direct formula using t distribution
+Mean_CI <- c(ybar - qt(.975, n - 1) * seybar, ybar + qt(.975, n - 1) * seybar)
+names(Mean_CI) <- c("lower", "upper")
+Mean_CI
+
+# To obtain estimates for the population total,
+# multiply each of ybar, seybar, and Mean_CI by N = 3078
+seybar * 3078
+Mean_CI * 3078
+
+# Calculate coefficient of variation of mean
+seybar / ybar

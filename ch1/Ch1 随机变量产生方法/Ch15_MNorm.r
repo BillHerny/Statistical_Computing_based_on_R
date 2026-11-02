@@ -12,7 +12,7 @@ rmvn.eigen = function(n, mu, Sigma)
     d = length(mu)
     # d = dimension of the distribution.
     # d = 分布的维数。
-    ev = eigen(Sigma, symmetric = TRUE)
+    ev = eigen(Sigma, symmetric = TRUE)   #r 内置的特征值分解
     # Compute the eigendecomposition of Sigma (symmetric = TRUE for symmetric matrices).
     # 计算 Sigma 的特征分解（symmetric=TRUE 表示矩阵是对称的）。
     lambda = ev$values
