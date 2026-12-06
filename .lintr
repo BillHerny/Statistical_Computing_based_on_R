@@ -1,0 +1,6 @@
+linters: linters_with_defaults(
+    defaults = list(),
+    object_usage_linter(),
+    equals_na_linter(),
+    vector_logic_linter()
+  )

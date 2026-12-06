@@ -74,3 +74,4 @@ round(rbind(Qhat, Q, se), 3)
 # Combine empirical and theoretical quantiles plus SE, rounded to 3 decimals.
 # 把经验分位数、理论分位数和标准误差合并，并保留 3 位小数。
 
+
