@@ -31,6 +31,8 @@
 ## 假设检验
 ## Empirical Type I error rate  
 ## normal distribution with known sigma
+
+setwd("D:/16946/Documents/Master's_Courses/Statistic_Computing/ch3/")
 set.seed(999)                          # 固定随机种子，结果可重复
 m=1000                                 # 重复实验次数
 n=50                                   # 每次实验的样本量

@@ -1,3 +1,5 @@
+#NoteBook_20261123_Page25
+
 ###############################################################################
 ##  一元函数最优化 (One-dimensional optimization)
 ##  ---------------------------------------------------------------------------
@@ -15,6 +17,8 @@
 ##  返回 list(maximum = 最优点, objective = 最优值) 或 minimum / objective.
 ##
 ##  注意: 一维优化只能保证"局部"最优, 因此先用 plot() 看一眼形状很重要.
+
+setwd("D:/16946/Documents/Master's_Courses/Statistic_Computing/ch5/")
 ##
 ##  示例 (教材中的例子):
 ##        f(x) = log( x + log x ) / log(1 + x),   x ∈ [2, 8]

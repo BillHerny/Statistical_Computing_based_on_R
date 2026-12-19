@@ -121,3 +121,4 @@ MGA.estimate=function(beta.initial, v.initial, gamma, alpha, mydata, iter.max, e
 ##       若想真正跑起来, 需要先准备 Gradient() 与 full.data/cova.ind
 ##       (参见文件头注释里的补全写法).
 ## ===========================================================================
+

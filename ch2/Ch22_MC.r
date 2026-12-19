@@ -170,3 +170,4 @@ alpha = 0.05
 ## 算出的区间应该覆盖真值 Φ(2) ≈ 0.9772。
 c(cdf-qnorm(1-alpha/2)*sqrt(cdf.var), cdf+qnorm(1-alpha/2)*sqrt(cdf.var))
 
+

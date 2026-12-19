@@ -23,7 +23,7 @@
 ##    (6) patch 数据 theta = mean(y)/mean(z) 的偏差与标准误
 ###############################################################################
 
-
+setwd("D:/16946/Documents/Master's_Courses/Statistic_Computing/ch4/")
 ## ===========================================================================
 ## (0) 一次 bootstrap 重抽样: 看清"有放回抽 n 个"到底在做什么
 ## ===========================================================================
@@ -180,10 +180,10 @@ theta=function(i, x)             # 注意参数顺序: 先下标, 后数据
 obj=bootstrap(1:n, 2000, theta, law)   # (原下标集合, B, 统计量, 数据)
 print(obj)
 tau.se=sd(obj$thetastar)         # 结果存在 thetastar 里
-print(tau.se)
+print(tau.se)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
 detach(package:bootstrap)
 
-
+##20261109page19
 ## ===========================================================================
 ## (4) Bootstrap estimate of bias
 ##     bias_B = E_*(theta_hat^*) - theta_hat
@@ -212,7 +212,7 @@ for (b in 1:B)
 sigma2.bias=mean(sigma2.b)-sigma2.hat   # bootstrap 偏差估计
 print(c(sigma2.hat, sigma2.bias))       # 第 2 个数应接近 -0.4
 
-
+#20261109page22
 ## ===========================================================================
 ## (5) law 数据 tau 的偏差与标准误(同时给出两个量)
 ## ===========================================================================
@@ -256,7 +256,7 @@ print(obj)                       # bias 与 std.error 已包含在输出中
 detach(package:boot)
 detach(package:bootstrap)
 
-
+#20261109page27
 ## ===========================================================================
 ## (6) patch 数据: theta = mean(y)/mean(z) 的偏差与标准误
 ##     patch 是"贴片药剂"数据(y = 血药浓度增量, z = 贴片面积等),
