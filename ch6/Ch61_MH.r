@@ -1,4 +1,9 @@
 ## ===========================================================================
+
+setwd("D:/16946/Documents/Master's_Courses/Statistic_Computing/ch6/")
+
+# NoteBook_20261214_Page7-11
+
 ## 例1: Metropolis-Hastings (MH) 方法 —— 从 Rayleigh 分布抽样
 ##  ---------------------------------------------------------------------------
 ##  目标分布: Rayleigh(sigma), 密度
